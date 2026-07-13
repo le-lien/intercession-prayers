@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intercession Prayers</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f3ee;
+      --panel: #fffdf8;
+      --ink: #24211d;
+      --muted: #6d6257;
+      --line: #ded5ca;
+      --accent: #7b4f2f;
+      --shadow: 0 16px 36px rgba(70, 50, 30, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .topics {
+      border-right: 1px solid var(--line);
+      background: #ede4d9;
+      padding: 28px 18px;
+    }
+
+    .topics h1 {
+      margin: 0 0 22px;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: #312820;
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .topic-button {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: 700 1rem/1.2 Arial, sans-serif;
+      text-align: left;
+      padding: 11px 12px;
+    }
+
+    .topic-button:hover {
+      background: rgba(255, 253, 248, 0.65);
+      border-color: rgba(123, 79, 47, 0.2);
+    }
+
+    .topic-button.active {
+      background: var(--panel);
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(70, 50, 30, 0.12);
+      color: var(--accent);
+    }
+
+    .reader {
+      padding: 36px clamp(20px, 5vw, 72px);
+    }
+
+    .content {
+      max-width: 820px;
+      min-height: calc(100vh - 72px);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 4vw, 52px);
+    }
+
+    .content h2 {
+      margin: 0 0 24px;
+      color: var(--accent);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.15;
+    }
+
+    .prayer-text {
+      white-space: pre-wrap;
+      text-align: justify;
+      text-justify: inter-word;
+      font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+      line-height: 1.75;
+    }
+
+    .empty-message {
+      margin: 0;
+      color: var(--muted);
+      font: 1rem/1.5 Arial, sans-serif;
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .topics {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 18px 14px;
+      }
+
+      .topics h1 {
+        margin-bottom: 12px;
+        font-size: 1.2rem;
+      }
+
+      .topic-list {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .topic-button {
+        flex: 0 0 auto;
+        width: auto;
+        white-space: nowrap;
+      }
+
+      .reader {
+        padding: 18px 14px 28px;
+      }
+
+      .content {
+        min-height: auto;
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <aside class="topics" aria-label="Prayer topics">
+      <h1>Intercession Prayers</h1>
+      <nav class="topic-list" id="topicList"></nav>
+    </aside>
+
+    <section class="reader" aria-live="polite">
+      <article class="content">
+        <h2 id="contentTitle"></h2>
+        <div class="prayer-text" id="contentText"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // PRAYER_DATA_START
+    window.PRAYER_DATA = [
+  {
+    "file": "01_Day 1.txt",
+    "label": "Day 1",
+    "text": "📖 Day 1 – Surrender & God's Presence\r\n\r\nPray that this person grows into a deep and intimate relationship with Jesus. Ask God to give them a hunger for His Word, a passion for prayer, sensitivity to the Holy Spirit, and delight in His presence. Pray that pride, spiritual apathy, unbelief, distractions, compromise, and spiritual blindness are removed, and that their heart is fully devoted to God.\r\n\r\n🙏 Daily Declaration\r\n\r\nHeavenly Father, I thank You for this person. I bless them in the mighty name of Jesus Christ. I declare that every attack of the enemy is broken, every stronghold is destroyed, every curse is cancelled, and every chain is shattered by the power of Jesus. I speak life, healing, freedom, peace, wisdom, provision, favor, fresh anointing, and the complete fulfillment of Your calling over their life. Draw them deeper into Your presence, strengthen them by Your Holy Spirit, and let their life bring glory to Jesus Christ. In Jesus' mighty name, Amen."
+  },
+  {
+    "file": "02_Day 2.txt",
+    "label": "Day 2",
+    "text": "❤️ Day 2 – Healing & Restoration\r\n\r\nPray for complete healing in spirit, soul, and body. Ask God to heal emotional wounds, trauma, rejection, disappointment, loneliness, depression, anxiety, fear, worry, insecurity, shame, bitterness, and grief. Declare restoration over their health, identity, joy, hope, peace, and everything the enemy has tried to steal.\r\n\r\n🙏 Daily Declaration\r\n\r\nHeavenly Father, I thank You for this person. I bless them in the mighty name of Jesus Christ. I declare that every attack of the enemy is broken, every stronghold is destroyed, every curse is cancelled, and every chain is shattered by the power of Jesus. I speak life, healing, freedom, peace, wisdom, provision, favor, fresh anointing, and the complete fulfillment of Your calling over their life. Draw them deeper into Your presence, strengthen them by Your Holy Spirit, and let their life bring glory to Jesus Christ. In Jesus' mighty name, Amen."
+  },
+  {
+    "file": "03_Day 3.txt",
+    "label": "Day 3",
+    "text": "⚔️ Day 3 – Deliverance & Spiritual Warfare\r\n\r\nPray that Jesus destroys every stronghold and every form of bondage in this person's life. Break curses, generational strongholds, witchcraft, occult influences, manipulation, control, deception, addictions, pornography, sexual impurity, fear, religious bondage, pride, anger, hatred, jealousy, unforgiveness, and every demonic assignment. Declare complete freedom through the blood of Jesus and God's divine protection over their life.\r\n\r\n🙏 Daily Declaration\r\n\r\nHeavenly Father, I thank You for this person. I bless them in the mighty name of Jesus Christ. I declare that every attack of the enemy is broken, every stronghold is destroyed, every curse is cancelled, and every chain is shattered by the power of Jesus. I speak life, healing, freedom, peace, wisdom, provision, favor, fresh anointing, and the complete fulfillment of Your calling over their life. Draw them deeper into Your presence, strengthen them by Your Holy Spirit, and let their life bring glory to Jesus Christ. In Jesus' mighty name, Amen."
+  },
+  {
+    "file": "04_Day 4.txt",
+    "label": "Day 4",
+    "text": "🔥 Day 4 – Calling & Purpose\r\n\r\nPray that God clearly reveals His calling and purpose for this person's life. Ask for fresh anointing, wisdom, boldness, spiritual gifts, divine opportunities, and open doors. Pray that every delay, obstacle, fear of people, insecurity, self-doubt, and spiritual resistance is removed, and that they step confidently into God's destiny.\r\n\r\n🙏 Daily Declaration\r\n\r\nHeavenly Father, I thank You for this person. I bless them in the mighty name of Jesus Christ. I declare that every attack of the enemy is broken, every stronghold is destroyed, every curse is cancelled, and every chain is shattered by the power of Jesus. I speak life, healing, freedom, peace, wisdom, provision, favor, fresh anointing, and the complete fulfillment of Your calling over their life. Draw them deeper into Your presence, strengthen them by Your Holy Spirit, and let their life bring glory to Jesus Christ. In Jesus' mighty name, Amen."
+  },
+  {
+    "file": "05_Day 5.txt",
+    "label": "Day 5",
+    "text": "🤝 Day 5 – Family, Relationships & Peace\r\n\r\nPray for God's peace and unity in every relationship—family, marriage, friendships, and church community. Break the power of division, conflict, misunderstanding, rejection, offense, bitterness, loneliness, unforgiveness, and strife. Ask God to restore broken relationships and fill them with love, forgiveness, humility, wisdom, and genuine unity.\r\n\r\n🙏 Daily Declaration\r\n\r\nHeavenly Father, I thank You for this person. I bless them in the mighty name of Jesus Christ. I declare that every attack of the enemy is broken, every stronghold is destroyed, every curse is cancelled, and every chain is shattered by the power of Jesus. I speak life, healing, freedom, peace, wisdom, provision, favor, fresh anointing, and the complete fulfillment of Your calling over their life. Draw them deeper into Your presence, strengthen them by Your Holy Spirit, and let their life bring glory to Jesus Christ. In Jesus' mighty name, Amen."
+  },
+  {
+    "file": "06_Day 6.txt",
+    "label": "Day 6",
+    "text": "🚪 Day 6 – Provision, Wisdom & Breakthrough\r\n\r\nPray for God's provision in every area of life. Ask Him to bless their finances, work, education, ministry, housing, and daily needs. Pray for wisdom in every decision, divine favor, supernatural opportunities, protection, and guidance. Declare that every delay, lack, closed door, and obstacle is broken, and that God opens new doors according to His perfect will.\r\n\r\n\r\n🙏 Daily Declaration\r\n\r\nHeavenly Father, I thank You for this person. I bless them in the mighty name of Jesus Christ. I declare that every attack of the enemy is broken, every stronghold is destroyed, every curse is cancelled, and every chain is shattered by the power of Jesus. I speak life, healing, freedom, peace, wisdom, provision, favor, fresh anointing, and the complete fulfillment of Your calling over their life. Draw them deeper into Your presence, strengthen them by Your Holy Spirit, and let their life bring glory to Jesus Christ. In Jesus' mighty name, Amen."
+  },
+  {
+    "file": "07_Day 7.txt",
+    "label": "Day 7",
+    "text": "🔥 Day 7 – Revival & Fulfillment\r\n\r\nPray for fresh fire, renewed passion, and a powerful filling of the Holy Spirit. Ask God to make this person bold in sharing the Gospel, faithful in their walk with Christ, and fruitful in every good work. Pray for spiritual growth, endurance, joy, love, holiness, and lasting fruit. Declare that God's perfect plan will be fulfilled in their life and that they will become a light to many people.\r\n\r\n🙏 Daily Declaration\r\n\r\nHeavenly Father, I thank You for this person. I bless them in the mighty name of Jesus Christ. I declare that every attack of the enemy is broken, every stronghold is destroyed, every curse is cancelled, and every chain is shattered by the power of Jesus. I speak life, healing, freedom, peace, wisdom, provision, favor, fresh anointing, and the complete fulfillment of Your calling over their life. Draw them deeper into Your presence, strengthen them by Your Holy Spirit, and let their life bring glory to Jesus Christ. In Jesus' mighty name, Amen."
+  }
+];
+    // PRAYER_DATA_END
+  </script>
+
+  <script>
+    const topicList = document.querySelector("#topicList");
+    const contentTitle = document.querySelector("#contentTitle");
+    const contentText = document.querySelector("#contentText");
+    let topics = [];
+
+    function topicLabel(file) {
+      return file.replace(/\.txt$/i, "").replace(/^\d+[\s_.-]*/, "");
+    }
+
+    function normalizeTopics(items) {
+      return items.map((item, index) => ({
+        file: item.file,
+        text: item.text,
+        index,
+        label: item.label || topicLabel(item.file)
+      }));
+    }
+
+    function renderTopics() {
+      topicList.innerHTML = "";
+
+      topics.forEach((topic) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "topic-button";
+        button.textContent = topic.label;
+        button.dataset.index = topic.index;
+        button.addEventListener("click", () => selectTopic(topic.index, true));
+        topicList.appendChild(button);
+      });
+    }
+
+    function setActiveTopic(index) {
+      document.querySelectorAll(".topic-button").forEach((button) => {
+        button.classList.toggle("active", Number(button.dataset.index) === index);
+      });
+    }
+
+    function selectTopic(index, updateHash = false) {
+      const topic = topics[index] || topics[0];
+      if (!topic) {
+        contentTitle.textContent = "No text files found";
+        contentText.innerHTML = '<p class="empty-message">Add numbered .txt files to this folder, then refresh this page.</p>';
+        return;
+      }
+
+      setActiveTopic(topic.index);
+      contentTitle.textContent = topic.label;
+      contentText.textContent = topic.text;
+
+      if (updateHash) {
+        history.replaceState(null, "", `#${topic.index + 1}`);
+      }
+    }
+
+    function startingIndex() {
+      const hashNumber = Number(location.hash.replace("#", ""));
+      if (Number.isInteger(hashNumber) && hashNumber >= 1 && hashNumber <= topics.length) {
+        return hashNumber - 1;
+      }
+      return 0;
+    }
+
+    async function loadServerTopics() {
+      if (!["http:", "https:"].includes(location.protocol)) {
+        return null;
+      }
+
+      const response = await fetch("/api/prayers", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("Could not load live prayer list.");
+      }
+      return response.json();
+    }
+
+    async function start() {
+      let loadedTopics = null;
+
+      try {
+        loadedTopics = await loadServerTopics();
+      } catch (error) {
+        loadedTopics = null;
+      }
+
+      topics = normalizeTopics(loadedTopics || window.PRAYER_DATA || []);
+      renderTopics();
+      selectTopic(startingIndex());
+    }
+
+    start();
+  </script>
+</body>
+</html>
